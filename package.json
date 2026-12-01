@@ -26,7 +26,8 @@
     "verify:branch-modal": "node scripts/verify-branch-modal.mjs",
     "verify:multi-wc": "node scripts/verify-multi-wc.mjs",
     "verify:list-dir": "node scripts/verify-list-dir.mjs",
-    "verify:dir-browser": "node scripts/verify-dir-browser.mjs"
+    "verify:dir-browser": "node scripts/verify-dir-browser.mjs",
+    "verify:changelist": "node scripts/verify-changelist.mjs"
   },
   "keywords": [
     "deepseek",
@@ -86,6 +87,7 @@
     "scripts/verify-tool-output.mjs",
     "scripts/verify-tools-config.mjs",
     "scripts/verify-branch-modal.mjs",
+    "scripts/verify-changelist.mjs",
     "scripts/verify-multi-wc.mjs",
     "scripts/verify-list-dir.mjs",
     "scripts/verify-dir-browser.mjs",
