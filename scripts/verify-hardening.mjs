@@ -107,8 +107,10 @@ console.log('the plugin activates on a 0.2.x service set (no webRuntime):');
     effect: (fn) => (typeof fn === 'function' ? fn() : () => {}),
     inject: (_deps, cb) => { cb(ctx); return () => {}; },
   };
-  await apply(ctx, {});
-  check(registered.length === 33, 'registers all 33 agent tools without webRuntime', String(registered.length));
+  // `tools: all` pins the full registry: the default (`core`) is covered by
+  // verify-tools-config.mjs, which also proves the panel route is independent.
+  await apply(ctx, { tools: 'all' });
+  check(registered.length === 33, 'registers all 33 agent tools without webRuntime (tools: all)', String(registered.length));
   check(routes.some((r) => r.path === '/svn/api' && r.kind === 'prefix'), 'mounts the /svn/api route');
 }
 

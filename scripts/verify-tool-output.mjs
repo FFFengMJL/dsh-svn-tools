@@ -139,9 +139,11 @@ const ctx = {
   inject() { return { dispose() {} }; },
   get() { return undefined; },
 };
-apply(ctx, {});
+// This script exercises every tool, so ask for the full registry: the default
+// is `core` (see verify-tools-config.mjs).
+apply(ctx, { tools: 'all' });
 console.log('tools registered: ' + toolByName.size);
-check(toolByName.size === 33, 'all 33 svn_* tools register');
+check(toolByName.size === 33, 'all 33 svn_* tools register with tools: all');
 
 const exec = { agent: { session: { header: { cwd: wc } } } };
 

@@ -209,6 +209,7 @@ Configuration is declared by the plugin's own `Config` (schemastery). The **entr
 | `autoDeleteMissing` | `true` | `svn delete` versioned-but-missing `!` files before committing; when off they are listed as skipped |
 | `showUnversionedDefault` | `true` | Initial state of "show unversioned files" on the Commit page (still toggleable in the panel) |
 | `defaultView` | `commit` | Page the panel opens on: `commit` / `history` / `locks` |
+| `tools` | `core` | `svn_*` tools registered for agents: `all` (33) / `core` (10: status/info/diff/log/blame/cat/add/revert/update/commit) / `off` (none). The sidebar panel talks to `/svn/api/*` and is not affected |
 
 Invalid values (a misspelled carrier, an out-of-range number) are rejected by the schema: the 0.2.x form refuses the input, and on 0.1.x a hand-edited `settings.yaml` makes DSH keep the previous usable value with a warning — in the worst case namespace registration fails and the plugin runs on its built-in defaults.
 

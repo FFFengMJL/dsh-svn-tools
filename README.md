@@ -210,6 +210,7 @@ SVN 不在工作副本保存提交日志文本，因此这些条目明确显示�
 | `autoDeleteMissing` | `true` | 提交前对已版本化但磁盘缺失 `!` 的文件自动 `svn delete`；关闭后同样列出被跳过的文件 |
 | `showUnversionedDefault` | `true` | 「提交」页「显示无版本控制的文件」的初始勾选状态（面板内仍可随时切换） |
 | `defaultView` | `commit` | 面板默认分页：`commit` / `history` / `locks` |
+| `tools` | `core` | 注册给 agent 的 `svn_*` 工具：`all`（33 个）/ `core`（10 个：status/info/diff/log/blame/cat/add/revert/update/commit）/ `off`（不注册）。侧边栏面板走独立的 `/svn/api/*` 路由，不随此项关闭 |
 
 非法取值（拼错的载体名、越界数字）会被 schema 拒绝：0.2.x 表单不接受该输入；0.1.x 手改 `settings.yaml` 时 DSH 保留该命名空间上一个可用值并告警，最坏情况下命名空间注册失败，此时插件按内置默认值运行。
 

@@ -22,6 +22,7 @@
     "verify:settings:host": "node scripts/verify-settings-host.mjs",
     "verify:theme": "node scripts/verify-theme.mjs",
     "verify:tools": "node scripts/verify-tool-output.mjs",
+    "verify:tools-config": "node scripts/verify-tools-config.mjs",
     "verify:multi-wc": "node scripts/verify-multi-wc.mjs",
     "verify:list-dir": "node scripts/verify-list-dir.mjs",
     "verify:dir-browser": "node scripts/verify-dir-browser.mjs"
@@ -82,6 +83,7 @@
     "scripts/verify-settings-host.mjs",
     "scripts/verify-theme.mjs",
     "scripts/verify-tool-output.mjs",
+    "scripts/verify-tools-config.mjs",
     "scripts/verify-multi-wc.mjs",
     "scripts/verify-list-dir.mjs",
     "scripts/verify-dir-browser.mjs",
