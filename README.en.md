@@ -27,7 +27,7 @@
   - [Carriers](#carriers) · [Changes](#changes) · [Commit](#commit) · [History](#history) · [Online / offline / read-only](#online--offline--read-only)
 - [Multiple / nested working copies](#multiple--nested-working-copies)
 - [Agent tools (33)](#agent-tools-33)
-- [Settings (10)](#settings-10)
+- [Settings (12)](#settings-12)
 - [DSH version compatibility](#dsh-version-compatibility)
 - [Updates and install form](#updates-and-install-form)
 - [Security model](#security-model)
@@ -43,7 +43,9 @@
 |---|---|
 | **33 `svn_*` agent tools** | Full subcommand coverage: status, diff, history, properties, branch/merge, locking, changelists, import/export; Chinese commit messages go through a UTF-8 temp file + `--encoding utf-8`, avoiding Windows GBK console mangling |
 | **One panel, two carriers** | Renders in **DSH's built-in right Sidebar** (a `kind: svn` tab plus a guide entry) or in **dsh-better-sidebar**; switchable in Settings, with automatic fallback when one is unavailable, and `off` when neither exists |
-| **Side-by-side revision compare** | Repository BASE on the left, working copy on the right; diff-block navigation plus "take left / take right / keep both", writing straight to the working-copy file |
+| **Side-by-side and inline compare** | Repository BASE on the left, working copy on the right by default; narrower than 560 px it switches to a single inline column (deleted and added lines stacked, line numbers on both sides), and the toolbar can pin left-right / inline / plain text explicitly; diff-block navigation plus "take left / take right / keep both", writing straight to the working-copy file |
+| **Changelists** | Create a changelist on the Commit page and move checked files in or out; this only groups commits and never edits file content, interoperates with native SVN changelists, and works offline |
+| **Directory-tree change list** | Changed files collapse per directory, each directory row shows its file count, rows show only the file name (full path in the tooltip); `listStyle` switches back to a flat list |
 | **Multiple / nested working copies** | Defaults to the **current project directory** (e.g. `HoloX\XCC-Deluxe`), and can follow the main checkout, project subdirectories and independent nested checkouts at once; writes, history and diffs route to the selected directory, and a cross-directory commit is refused instead of half-committed |
 | **Works when the server is down** | Offline history comes from the local log cache plus `.svn/wc.db` revision metadata; read-only mode disables writes with a second server-side check |
 | **Commit preparation** | Unversioned `?` files are `svn add`ed and missing `!` files `svn delete`d before committing — with honest reporting (including failures) and a switch for each action |
@@ -99,12 +101,14 @@ One panel renders in either carrier with **identical behaviour**; switching take
 
 - **List**: status badges plus changelist tags; click a row to highlight it, hover for **Compare**, double-click to open the diff.
 - **Marquee select**: press and drag to highlight several rows (highlight only, no checkboxes); clicking any row in the group — or toggling any checkbox in it — then applies that row's checked state to the whole group (about 0.25 s later; a double-click into the diff cancels it, so a group is never flipped by accident).
-- **Side-by-side compare**: equal-width columns that wrap instead of truncating, red/green line highlighting, switchable back to a plain text diff.
+- **Side-by-side / inline compare**: equal-width columns that wrap instead of truncating; narrower than 560 px switches to a single inline column (deleted and added lines stacked, line numbers on both sides), and the toolbar can pin left-right / inline / plain text; red/green line highlighting.
 - **Diff navigation**: `◀ Prev / Next ▶` jumps between diff blocks, scrolling the target block into view and highlighting it, with a `position / total` counter; the bar sticks to the top.
 - **Diff-block actions**: hover any block to "take left / take right / keep both (left first) / keep both (right first)", applied directly to the working-copy file.
 - **Row actions**: `Compare`, `Add` (unversioned), `Delete`, `Revert` (confirm dialog), `Blame` (per line), `Resolve` (conflicted `C`: mine / repository / base / keep current), `Ignore` (writes `svn:ignore`).
+- **Tree / flat list**: changed files default to a collapsed directory tree (directory rows show file counts, rows may shorten to the file name with the full path in the tooltip); `listStyle` switches back to a flat list of full paths.
+- **Changelists**: the bottom `Changelists` button creates a list and moves checked files in or out; it only groups commits, never edits content, and interoperates with native SVN changelists.
 - **Batch toolbar**: shows `Delete / Revert` for the current selection (same semantics as the row buttons; unversioned `?` and conflicted `C` are excluded; hidden with no selection; one confirmation, then the selection is cleared).
-- **Toolbar**: `Branches` (list and switch), `Cleanup` (`svn cleanup`), `Update`.
+- **Toolbar**: `Branches` (grouped by branch name, list and switch; the dialog and its list fit the window), `Cleanup` (`svn cleanup`), `Update`.
 
 ### Commit
 
@@ -188,7 +192,7 @@ Conventions:
 
 ---
 
-## Settings (10)
+## Settings (12)
 
 Configuration is declared by the plugin's own `Config` (schemastery). The **entry point depends on the DSH version**, and every value is derived from that schema:
 
