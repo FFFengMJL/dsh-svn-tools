@@ -49,6 +49,7 @@ if (!React || !renderToStaticMarkup) {
 const store = new Map();
 globalThis.window = {
   __ModuleLoader__: null,
+  __dshSvnToolsSSR: true,
   localStorage: {
     getItem: (k) => (store.has(k) ? store.get(k) : null),
     setItem: (k, v) => store.set(k, String(v)),
