@@ -1,0 +1,3 @@
+# Installed dependencies and npm's lockfile are local artifacts, not sources.
+node_modules/
+package-lock.json

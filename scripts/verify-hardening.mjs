@@ -24,7 +24,7 @@
  */
 import { __test, apply, inject } from '../lib/index.js';
 
-const { resolveTargetAbs, positionalArg, prepareForCommit, requestRejection } = __test;
+const { resolveTargetAbs, positionalArg, prepareForCommit, requestRejection, isUnsafeRelativePath } = __test;
 
 let failures = 0;
 function check(cond, label, detail) {
@@ -57,7 +57,30 @@ check(resolveTargetAbs('svn://host/repo', undefined) === 'svn://host/repo', 'a U
 // The bug shape: never a Windows path that embeds the URL.
 check(!resolveTargetAbs('svn://svn.svnbucket.com/smtc/x', cwd).includes('svn:\\'), 'the URL is not folded into a windows path');
 
-// --------------------------------------------------- 2) option-injection guard
+// ------------------------------- 2) repo-relative path guard (cross-platform)
+// The dangerous shapes must be refused regardless of the host OS: on POSIX a
+// Windows drive path is a valid *relative* directory name, so resolving first
+// and checking containment afterwards is too late (review finding 8).
+console.log('repository-relative file paths are checked cross-platform:');
+for (const bad of [
+  'C:/Windows/win.ini',
+  'c:\\Windows\\win.ini',
+  '/etc/passwd',
+  '\\server\\share\\evil.txt',
+  '../secret.txt',
+  'src/../../secret.txt',
+  './a.txt',
+  'src//a.txt',
+  'dir/',
+  '',
+]) {
+  check(isUnsafeRelativePath(bad) === true, `refused ${JSON.stringify(bad)}`);
+}
+for (const good of ['src/a.js', 'trunk/中文.txt', 'a/b/c.txt', 'docs/read me.md']) {
+  check(isUnsafeRelativePath(good) === false, `accepted ${JSON.stringify(good)}`);
+}
+
+// --------------------------------------------------- 3) option-injection guard
 console.log('positional operands that look like svn options are refused:');
 for (const bad of ['--config-dir=C:\\evil', '-R', '--targets=C:\\evil.txt', '-', '--diff-cmd=calc']) {
   const error = throws(() => positionalArg(bad, 'name'));

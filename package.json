@@ -29,7 +29,8 @@
     "verify:dir-browser": "node scripts/verify-dir-browser.mjs",
     "verify:changelist": "node scripts/verify-changelist.mjs",
     "verify:inline-diff": "node scripts/verify-inline-diff.mjs",
-    "verify:changes-tree": "node scripts/verify-changes-tree.mjs"
+    "verify:changes-tree": "node scripts/verify-changes-tree.mjs",
+    "verify:ignore-on-commit": "node scripts/verify-ignore-on-commit.mjs"
   },
   "keywords": [
     "deepseek",
@@ -98,6 +99,7 @@
     "README.md",
     "README.en.md",
     "LICENSE",
-    "scripts/verify-changes-tree.mjs"
+    "scripts/verify-changes-tree.mjs",
+    "scripts/verify-ignore-on-commit.mjs"
   ]
 }
