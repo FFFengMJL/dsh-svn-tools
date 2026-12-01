@@ -56,7 +56,7 @@ const defaultsStart = host.indexOf('SETTINGS_DEFAULTS = Object.freeze({');
 const defaultsEnd = host.indexOf('});', defaultsStart);
 const defaults = host.slice(defaultsStart, defaultsEnd);
 const keys = [...defaults.matchAll(/^\s{2}([a-zA-Z]+):/gm)].map((m) => m[1]);
-check(keys.length === 11, `the code declares ${keys.length} settings`, keys.join(', '));
+check(keys.length === 12, `the code declares ${keys.length} settings`, keys.join(', '));
 for (const k of keys) {
   check(zh.includes('`' + k + '`') && en.includes('`' + k + '`'), `setting ${k} documented in both languages`);
 }

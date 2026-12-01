@@ -28,7 +28,8 @@
     "verify:list-dir": "node scripts/verify-list-dir.mjs",
     "verify:dir-browser": "node scripts/verify-dir-browser.mjs",
     "verify:changelist": "node scripts/verify-changelist.mjs",
-    "verify:inline-diff": "node scripts/verify-inline-diff.mjs"
+    "verify:inline-diff": "node scripts/verify-inline-diff.mjs",
+    "verify:changes-tree": "node scripts/verify-changes-tree.mjs"
   },
   "keywords": [
     "deepseek",
@@ -96,6 +97,7 @@
     "cordis.patch.yml",
     "README.md",
     "README.en.md",
-    "LICENSE"
+    "LICENSE",
+    "scripts/verify-changes-tree.mjs"
   ]
 }
