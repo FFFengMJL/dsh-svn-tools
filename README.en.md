@@ -273,6 +273,7 @@ Release notes live in [Releases](https://github.com/zengweicheng666/dsh-svn-tool
 ## Verification and development
 
 ```sh
+npm test                      # pure Node aggregate: hardening + readme + theme + tools-config
 npm run verify:hardening      # pure Node: URL passthrough, operand-injection guard, commit-repair result shape
 npm run verify:settings       # pure Node: carrier resolution/fallback, settings store, registration bookkeeping, settings card
 npm run verify:offline        # pure Node: offline/read-only policy, three-mode rendering, "no permanent offline", loading/failed/clean empty states

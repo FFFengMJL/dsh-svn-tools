@@ -293,6 +293,7 @@ SVN 不在工作副本保存提交日志文本，因此这些条目明确显示�
 ## 自检与开发
 
 ```sh
+npm test                      # 纯 Node 聚合：hardening + readme + theme + tools-config
 npm run verify:hardening      # 纯 Node：URL 直通、位置参数防注入、提交修复结果形状
 npm run verify:settings       # 纯 Node：载体解析/回退、设置 store、载体注册账目、设置卡片
 npm run verify:offline        # 纯 Node：离线/只读策略、三态界面渲染、无「永久离线」入口、空态区分加载/失败/干净
