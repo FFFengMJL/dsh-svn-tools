@@ -173,6 +173,20 @@ console.log('a throwing connection service does not break the route:');
     'and answers through the local fence (cross-site is still refused)');
 }
 
+console.log('commit/update revision parsing is locale- and path-proof:');
+{
+  const parse = __test.parseReportedRevision;
+  check(parse('Committed revision 7.') === 7, 'English commit output');
+  check(parse('提交后的版本为 8。') === 8, 'Chinese commit output');
+  check(parse('Updated to revision 9.') === 9, 'English update output');
+  check(parse('已更新到版本 10。') === 10, 'Chinese update output');
+  check(parse('Checked out revision 11.') === 11, 'checkout reports its revision');
+  check(parse('At revision 12.') === 12, 'a no-op switch/update reports its revision');
+  check(parse('正增加 sub/版本2/x.txt\n版本 19。') === 19, 'a path like 版本2 is not read as the revision');
+  check(parse('正增加 sub/revision3/x.txt') === undefined, 'a path alone never yields a revision');
+  check(parse('') === undefined, 'empty output yields no revision');
+}
+
 if (failures > 0) {
   console.error(`\n${failures} check(s) FAILED`);
   process.exit(1);

@@ -43,6 +43,7 @@ if (!React || !renderToStaticMarkup) {
 const store = new Map();
 globalThis.window = {
   __ModuleLoader__: null,
+  __dshSvnToolsSSR: true,
   localStorage: {
     getItem: (k) => (store.has(k) ? store.get(k) : null),
     setItem: (k, v) => store.set(k, String(v)),
@@ -98,6 +99,10 @@ check(seam.relToRoot('/wc/src/a.js', '/wc') === 'src/a.js', 'a path inside the w
 check(seam.relToRoot('/wc/src/a.js', '/wc/') === 'src/a.js', 'a trailing slash on the root is tolerated');
 check(seam.relToRoot('/elsewhere/a.js', '/wc') === '/elsewhere/a.js', 'a path outside the root stays absolute');
 check(seam.relToRoot('/wc/a.js', null) === '/wc/a.js', 'no root means no rebasing');
+check(seam.relToRoot('D:\\wc\\src\\a.js', 'D:\\wc') === 'src/a.js', 'Windows separators are normalized');
+check(seam.relToRoot('D:/wc/src/a.js', 'd:\\wc') === 'src/a.js', 'Windows drive letters compare case-insensitively');
+check(seam.relToRoot('E:/other/a.js', 'D:/wc') === 'E:/other/a.js', 'a path on another drive stays absolute');
+check(seam.relToRoot('D:/wc', 'D:/wc') === '', 'the root itself rebases to the empty path');
 
 console.log('directory tree');
 const entries = [

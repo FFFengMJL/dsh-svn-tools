@@ -106,7 +106,7 @@ One panel renders in either carrier with **identical behaviour**; switching take
 - **Diff-block actions**: hover any block to "take left / take right / keep both (left first) / keep both (right first)", applied directly to the working-copy file.
 - **Row actions**: `Compare`, `Add` (unversioned), `Delete`, `Revert` (confirm dialog), `Blame` (per line), `Resolve` (conflicted `C`: mine / repository / base / keep current), `Ignore` (writes `svn:ignore`).
 - **Tree / flat list**: changed files default to a collapsed directory tree (directory rows show file counts, rows may shorten to the file name with the full path in the tooltip); `listStyle` switches back to a flat list of full paths.
-- **Changelists**: the bottom `Changelists` button creates a list and moves checked files in or out; it only groups commits, never edits content, and interoperates with native SVN changelists.
+- **Changelists**: the bottom `Changelists` button creates a list and moves checked files in or out; it only groups commits, never edits content, and interoperates with native SVN changelists; in read-only mode existing lists are view-only.
 - **Batch toolbar**: shows `Delete / Revert` for the current selection (same semantics as the row buttons; unversioned `?` and conflicted `C` are excluded; hidden with no selection; one confirmation, then the selection is cleared).
 - **Toolbar**: `Branches` (grouped by branch name, list and switch; the dialog and its list fit the window), `Cleanup` (`svn cleanup`), `Update`.
 
@@ -214,7 +214,7 @@ Configuration is declared by the plugin's own `Config` (schemastery). The **entr
 | `showUnversionedDefault` | `true` | Initial state of "show unversioned files" on the Commit page (still toggleable in the panel) |
 | `defaultView` | `commit` | Page the panel opens on: `commit` / `history` / `locks` |
 | `listStyle` | `tree` | Layout of the changed-file list on the Commit page: `tree` (collapsible directories whose row shows the file count) / `flat` (one row per file with the full path) |
-| `tools` | `core` | `svn_*` tools registered for agents: `all` (33) / `core` (10: status/info/diff/log/blame/cat/add/revert/update/commit) / `off` (none). The sidebar panel talks to `/svn/api/*` and is not affected |
+| `tools` | `core` | `svn_*` tools registered for agents: `all` (33) / `core` (10: status/info/diff/log/blame/cat/add/revert/update/commit) / `off` (none). The sidebar panel talks to `/svn/api/*` and is not affected; **changing this needs a plugin reload or a dsh restart** (tools are registered when the plugin loads) |
 
 Invalid values (a misspelled carrier, an out-of-range number) are rejected by the schema: the 0.2.x form refuses the input, and on 0.1.x a hand-edited `settings.yaml` makes DSH keep the previous usable value with a warning — in the worst case namespace registration fails and the plugin runs on its built-in defaults.
 

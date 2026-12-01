@@ -186,10 +186,21 @@ const changesHtml = renderToStaticMarkup(h(seam.ChangesView, {
 }));
 check(changesHtml.includes('变更列表'), 'the changes toolbar shows the 变更列表 entry point');
 
-// Read-only wiring: changelist must count as a write for the mode policy.
+// Read-only wiring: set/remove are writes, list is a read.
 check(seam.WRITE_METHODS.changelist === 1, 'WRITE_METHODS marks changelist as a write');
-check(seam.blockMethod('read-only', 'changelist') !== undefined, 'read-only mode blocks changelist');
-check(seam.blockMethod('offline', 'changelist') === undefined, 'offline mode still allows changelist (local operation)');
+check(seam.blockMethod('read-only', 'changelist', { action: 'set' }) !== undefined, 'read-only mode blocks changelist set');
+check(seam.blockMethod('read-only', 'changelist', { action: 'remove' }) !== undefined, 'read-only mode blocks changelist remove');
+check(seam.blockMethod('read-only', 'changelist', { action: 'list' }) === undefined, 'read-only mode still lists changelists');
+check(seam.blockMethod('read-only', 'changelist') !== undefined, 'a changelist call without an action is treated as a write');
+check(seam.blockMethod('offline', 'changelist', { action: 'list' }) === undefined, 'offline mode allows changelist list');
+check(seam.blockMethod('offline', 'changelist', { action: 'set' }) === undefined, 'offline mode allows changelist set (local operation)');
+
+// Host fence mirrors the client: the same call would otherwise work in the UI
+// and be rejected by /svn/api with a stale bundle.
+check(__test.apiReadOnlyBlocked('changelist', { action: 'list' }) === false, 'host allows changelist list in read-only mode');
+check(__test.apiReadOnlyBlocked('changelist', { action: 'set' }) === true, 'host rejects changelist set in read-only mode');
+check(__test.apiReadOnlyBlocked('commit', {}) === true, 'host still rejects other writes in read-only mode');
+check(__test.unescapeXmlText('a&amp;b&lt;c&gt;&quot;q&quot;&apos;s&apos;') === 'a&b<c>"q"\'s\'', 'XML-escaped names are restored');
 
 if (failures > 0) {
   console.error(`\n${failures} CHECK(S) FAILED`);
