@@ -182,6 +182,16 @@ const groupedHtml = renderToStaticMarkup(h(seam.ChangesView, Object.assign({}, b
 })));
 check(count(groupedHtml, 'dsh-svn-wcgroup') === 2, 'each working copy gets its own header', count(groupedHtml, 'dsh-svn-wcgroup'));
 check(count(groupedHtml, 'dsh-svn-dirrow') === 2, 'each working copy gets its own tree');
+check(groupedHtml.includes('data-dir="/one::src"') && groupedHtml.includes('data-dir="/two::src"'),
+  'identical relative directories get per-working-copy keys');
+const groupedCollapsed = renderToStaticMarkup(h(seam.ChangesView, Object.assign({}, base, {
+  entries: multiWc, rawEntries: multiWc, sel: {}, grouped: true, activeWc: null,
+  collapsedDirs: { '/one::src': true },
+})));
+check(!groupedCollapsed.includes('>a.js<'), 'collapsing one group hides only its files');
+check(groupedCollapsed.includes('>b.js<'), 'the other group stays expanded');
+check(/dsh-svn-dirrow closed" data-dir="\/one::src"/.test(groupedCollapsed), 'only the collapsed group is flagged closed');
+check(groupedCollapsed.includes('title="/two/src/b.js'), 'the expanded group keeps its file paths in tooltips');
 
 const emptyHtml = renderToStaticMarkup(h(seam.ChangesView, Object.assign({}, base, { entries: [], rawEntries: [], rawCount: 0 })));
 check(emptyHtml.includes('工作副本干净，没有变更'), 'an empty list keeps its clean message');
