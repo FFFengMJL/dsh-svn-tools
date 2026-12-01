@@ -12,7 +12,7 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![dsh](https://img.shields.io/badge/dsh-%3E%3D0.1.0--rc.6-4c8bf5.svg)](#与-dsh-的版本兼容)
 [![tools](https://img.shields.io/badge/agent%20tools-33-2ea44f.svg)](#agent-工具33-个)
-[![verified](https://img.shields.io/badge/verified-0.1.6%20%7C%200.2.0--rc.2%20%7C%200.2.1--rc.2-8957e5.svg)](#自检与开发)
+[![verified](https://img.shields.io/badge/verified-0.1.6%20%7C%200.2.0--rc.2%20%7C%200.2.1--rc.2%20%7C%200.2.2--rc.5-8957e5.svg)](#自检与开发)
 
 **无前置依赖**：面板载体可切换，也可完全不注册（只用 agent 工具）；插件不在安装期执行任何脚本。
 
@@ -245,6 +245,11 @@ SVN 不在工作副本保存提交日志文本，因此这些条目明确显示�
   **0.2.1-rc.2** 的服务集（无 `webRuntime`、有 `connection`）由 `verify:hardening` 的激活用例覆盖：
   33 个工具与 `/svn/api` 路由全部注册。
   并用门禁与市场各自的实际判定函数实测本清单：`0.1.0-rc.6` / `0.1.5-rc.1` / `0.1.6-alpha.1` / `0.2.0-rc.2` / `0.2.1-alpha.1` / `0.3.0-rc.1` 全部兼容，`0.1.0-rc.5` 被拦。
+- **0.2.2-rc.5**（Linux / zh_CN）上复验：11 个 `verify:*` 全部通过；原生右栏槽
+  `sidebar.right.pane.tab` 与 0.2.x 条目配置表单均可用。复验同时修掉两处与语言环境/平台相关的缺陷：
+  `svn commit` 的版本号在中文语言环境下解析失败（`svn` 输出为「提交后的版本为 N。」，
+  既不匹配 `Committed revision` 也不匹配原来的中文模式），以及 `verify:offline-host` 的 `C:/…`
+  逃逸用例在 POSIX 上把合法相对文件名误判成逃逸。
 
 ## 更新与安装形态
 

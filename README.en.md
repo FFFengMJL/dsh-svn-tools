@@ -12,7 +12,7 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![dsh](https://img.shields.io/badge/dsh-%3E%3D0.1.0--rc.6-4c8bf5.svg)](#dsh-version-compatibility)
 [![tools](https://img.shields.io/badge/agent%20tools-33-2ea44f.svg)](#agent-tools-33)
-[![verified](https://img.shields.io/badge/verified-0.1.6%20%7C%200.2.0--rc.2%20%7C%200.2.1--rc.2-8957e5.svg)](#verification-and-development)
+[![verified](https://img.shields.io/badge/verified-0.1.6%20%7C%200.2.0--rc.2%20%7C%200.2.1--rc.2%20%7C%200.2.2--rc.5-8957e5.svg)](#verification-and-development)
 
 **No hard dependency**: the panel carrier is configurable and can be disabled entirely (agent tools only); the package runs **no install-time scripts**.
 
@@ -235,6 +235,7 @@ Invalid values (a misspelled carrier, an out-of-range number) are rejected by th
 - The plugin market (`dshmarket`) decides with `deriveHostCompatibility`, treating `engines.dsh` and the peers as **conjunctive** conditions.
 - **Activation (the 0.2.x trap)**: cordis never activates a plugin whose `inject` names a service the runtime does not provide, and 0.2.x removed the host `webRuntime` service. This plugin therefore does **not** inject it: request authorisation now goes through 0.2.x's `connection.requestRejection(request)` (the Host/Origin fence plus browser authentication, the same policy first-party routes use), with 0.1.x falling back to the built-in Host/Origin fence and the deployment's `trustedHosts`. Both are read through `ctx.get(name, false)` — cordis's non-strict lookup — never declared in `inject`: reading `ctx.<name>` or `Reflect.get(ctx, name)` for a non-injected service makes cordis throw `cannot get property … without inject`, which the web server turns into an empty-bodied HTTP 400 (all the panel can report is "HTTP 400"). The fence itself never throws upward.
 - Verified on real runtimes: **0.1.6** and **0.2.0-rc.2** (with all peer dependencies). The **0.2.1-rc.2** service set (no `webRuntime`, with `connection`) is covered by the activation case in `verify:hardening`: all 33 tools and the `/svn/api` route register. Both the gate's and the market's own evaluation functions were run against this manifest: `0.1.0-rc.6` / `0.1.5-rc.1` / `0.1.6-alpha.1` / `0.2.0-rc.2` / `0.2.1-alpha.1` / `0.3.0-rc.1` are all compatible; `0.1.0-rc.5` is rejected.
+- Verified again on **0.2.2-rc.5** (Linux, zh_CN locale): all 11 `verify:*` scripts pass, and both the native sidebar slot `sidebar.right.pane.tab` and the 0.2.x entry-config form work. Re-verification fixed two locale/platform issues: `svn commit` reported `revision: undefined` under a Chinese locale (the message is 「提交后的版本为 N。」, which neither `Committed revision` nor the previous Chinese pattern matched), and the `C:/…` escape case in `verify:offline-host` treated a legal relative file name as an escape on POSIX.
 
 ## Updates and install form
 

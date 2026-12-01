@@ -129,10 +129,19 @@ if (suffix !== '' && suffix.startsWith('/')) {
   const escaped = await callFails('diff-sides-rev', { sessionId: 'verify', repoRel: crafted, revision: 1 });
   check(escaped.failed && /路径不合法|不在当前工作副本/.test(escaped.message),
     'a repoRel containing ".." is refused', escaped.message);
-  const absolute = `${suffix}/C:/Windows/win.ini`;
-  const escapedAbs = await callFails('diff-sides-rev', { sessionId: 'verify', repoRel: absolute, revision: 1 });
-  check(escapedAbs.failed && /路径不合法|不在当前工作副本/.test(escapedAbs.message),
-    'an absolute-looking repoRel never escapes', escapedAbs.message);
+  // `C:/…` only escapes on Windows: there it is an absolute path, so
+  // path.resolve jumps out of the working copy. On POSIX it is a perfectly
+  // ordinary relative file name ("C:" is just a directory), so the guard
+  // rightly keeps it inside — asserting a refusal there would test Windows
+  // semantics on a host that does not have them.
+  if (process.platform === 'win32') {
+    const absolute = `${suffix}/C:/Windows/win.ini`;
+    const escapedAbs = await callFails('diff-sides-rev', { sessionId: 'verify', repoRel: absolute, revision: 1 });
+    check(escapedAbs.failed && /路径不合法|不在当前工作副本/.test(escapedAbs.message),
+      'an absolute-looking repoRel never escapes', escapedAbs.message);
+  } else {
+    console.log('  ..  skipped on POSIX ("C:/…" is a relative name, not an escape)');
+  }
 } else {
   console.log('  ..  skipped (working copy IS the repository root — suffix empty)');
 }
