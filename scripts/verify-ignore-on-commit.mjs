@@ -150,6 +150,66 @@ check(seam.explicitCommitPaths(hostEntries, '/wc', { showUnv: true, autoDelete: 
 const withIgnored = seam.explicitCommitPaths(hostEntries, '/wc', { showUnv: true, skipIgnored: false });
 check(withIgnored.indexOf('/wc/docs/c.md') !== -1, 'an explicit selection may still commit the ignored member');
 
+console.log('commit scope plan');
+const planEntries = [
+  { path: '/wc/src/a.js', status: 'M' },
+  { path: '/wc/src/b.js', status: 'M', changelist: 'feature-x' },
+  { path: '/wc/ign.js', status: 'M', changelist: 'ignore-on-commit' },
+  { path: '/wc/new.txt', status: '?' },
+  { path: '/wc/gone.txt', status: '!' },
+];
+const planSettings = { autoAddUnversioned: true, autoDeleteMissing: true };
+const plan = seam.commitScopePlan({
+  entries: planEntries, activeWc: '/wc', showUnv: true, commitAll: true, settings: planSettings,
+});
+check(Array.isArray(plan.paths), 'commit-all degrades to an explicit list when an ignored file exists');
+check(plan.paths.indexOf('/wc/ign.js') === -1, 'the explicit list drops the ignored file');
+check(plan.includeUnversioned === undefined, 'the degraded scope does not also ask for --include-unversioned');
+check(plan.paths.indexOf('/wc/new.txt') !== -1, 'auto-add on keeps the unversioned file in the explicit list');
+check(plan.paths.indexOf('/wc/gone.txt') !== -1, 'auto-delete on keeps the missing file in the explicit list');
+const planNoAuto = seam.commitScopePlan({
+  entries: planEntries, activeWc: '/wc', showUnv: true, commitAll: true,
+  settings: { autoAddUnversioned: false, autoDeleteMissing: false },
+});
+check(planNoAuto.paths.indexOf('/wc/new.txt') === -1,
+  'autoAddUnversioned=false reaches the degraded scope (setting key is wired)');
+check(planNoAuto.paths.indexOf('/wc/gone.txt') === -1,
+  'autoDeleteMissing=false reaches the degraded scope (setting key is wired)');
+const planHidden = seam.commitScopePlan({
+  entries: planEntries, activeWc: '/wc', showUnv: false, commitAll: true, settings: planSettings,
+});
+check(planHidden.paths.indexOf('/wc/new.txt') === -1, 'showUnv=false also drops the unversioned file');
+const plainPlan = seam.commitScopePlan({
+  entries: planEntries.filter((e) => e.changelist !== 'ignore-on-commit'),
+  activeWc: '/wc', showUnv: true, commitAll: true, settings: planSettings,
+});
+check(plainPlan.paths === undefined, 'without an ignored file commit-all stays target-less');
+check(plainPlan.includeUnversioned === undefined, 'a target-less commit needs no include flag');
+const plainHidden = seam.commitScopePlan({
+  entries: planEntries.filter((e) => e.changelist !== 'ignore-on-commit'),
+  activeWc: '/wc', showUnv: false, commitAll: true, settings: planSettings,
+});
+check(plainHidden.includeUnversioned === false, 'a target-less commit excludes unversioned files when hidden');
+const foreignPlan = seam.commitScopePlan({
+  entries: [
+    { path: '/other/x.js', status: 'M', changelist: 'ignore-on-commit', _wc: '/other' },
+    { path: '/wc/a.js', status: 'M' },
+  ],
+  activeWc: '/wc', showUnv: true, commitAll: true, settings: planSettings,
+});
+check(foreignPlan.paths === undefined, 'an ignored file in another working copy does not degrade this scope');
+const selectedPlan = seam.commitScopePlan({
+  entries: planEntries, activeWc: '/wc', showUnv: true, commitAll: false,
+  sel: { '/wc/ign.js': true, '/wc/src/a.js': false }, settings: planSettings,
+});
+check(selectedPlan.paths.length === 1 && selectedPlan.paths[0] === '/wc/ign.js',
+  'an explicitly selected ignored file is committed on its own', selectedPlan.paths);
+const emptyPlan = seam.commitScopePlan({
+  entries: planEntries, activeWc: '/wc', showUnv: true, commitAll: false, sel: {}, settings: planSettings,
+});
+check(emptyPlan.paths === undefined, 'an empty explicit selection keeps paths undefined');
+check(seam.commitScopePlan({ commitAll: true }).paths === undefined, 'the helper tolerates a bare input object');
+
 // ------------------------------------------------------------ B) layout
 const entries = [
   { path: '/wc/src/a.js', status: 'M', changelist: 'feature-x' },
